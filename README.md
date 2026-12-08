@@ -5,9 +5,9 @@
 
 🌐 [d4mac.com](https://d4mac.com) · 📥 [Download latest](https://github.com/MichaelLod/D4Mac/releases/latest) · 🐛 [Report an issue](https://github.com/MichaelLod/D4Mac/issues/new/choose) · 🍺 [Buy me a beer](https://d4mac.com/#beer)
 
-**🆕 World of Warcraft: Forever runs on D4Mac.** The beta already launches
-through the same Battle.net client as Diablo IV (verified up to character
-creation); full launch is Nov 4, 2026. [Tell us how it plays](https://github.com/MichaelLod/D4Mac/issues/new/choose).
+**🆕 World of Warcraft: Forever runs on D4Mac.** It launched on Nov 4, 2026
+and is playable through the same Battle.net client as Diablo IV.
+[Tell us how it plays](https://github.com/MichaelLod/D4Mac/issues/new/choose).
 
 ---
 
@@ -30,7 +30,7 @@ for the full breakdown.
 | Battle.net | ✓ launches, login + chat work, keyboard works |
 | Diablo IV | ✓ playable; ⚠ see [Known issues](#known-issues) for in-game hangs |
 | Diablo II: Resurrected | ✓ playable on macOS 26.5+; ⚠ can occasionally crash after ⌘-Tab ([known upstream bug](https://www.codeweavers.com/blog/mjohnson/2026/5/18/finally-diablo-iv-and-overwatch-are-playable-with-crossover-261-macos-265)) — avoid app-switching mid-run |
-| World of Warcraft: Forever | ✓ beta runs — launch, login + character creation verified (macOS 27, M4 Max); in-world reports welcome, [open an issue](https://github.com/MichaelLod/D4Mac/issues/new/choose). Blizzard also ships a native Mac client; D4Mac runs the Windows build instead, an alternative if the native one gives you trouble |
+| World of Warcraft: Forever | ✓ playable (macOS 27, M4 Max); ⚠ MSAA or CMAA 2 anti-aliasing can garble the login screen — see [Known issues](#wow-forever-garbled-login-screen-after-raising-graphics). Blizzard also ships a native Mac client; D4Mac runs the Windows build instead, an alternative if the native one gives you trouble |
 | Other Blizzard titles | not tested — try and [open an issue](https://github.com/MichaelLod/D4Mac/issues/new/choose) |
 
 ## Known issues
@@ -71,6 +71,28 @@ Switching macOS Spaces or invoking Mission Control while D4 is running
 in fullscreen can wedge the game's main window thread (an AppKit
 busy-spin variant). Running in **Borderless Windowed** mode avoids this
 entirely.
+
+### WoW Forever: garbled login screen after raising graphics
+
+With **Multisample Anti-Aliasing** (MSAA) or **CMAA 2** anti-aliasing
+switched on, the next launch can hang the GPU on the login screen. WoW
+then resets its graphics device and the screen turns white with coloured
+squares. The same settings work fine in-world; only the login screen is
+affected.
+
+Seen during the beta; not yet re-tested on the release build.
+
+Switch both off in-game before you quit. If you're already stuck, quit
+the game and edit `WTF/Config.wtf` in the game folder (the game installs to
+`drive_c/Program Files (x86)/World of Warcraft/_forever_/` inside the
+bottle, by default `~/Library/Application Support/D4Mac/Bottle/`):
+
+```
+SET MSAAQuality "0"
+SET ffxAntiAliasingMode "0"
+```
+
+Every other graphics setting can stay as high as you like.
 
 ## Requirements
 
