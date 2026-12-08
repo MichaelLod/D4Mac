@@ -80,6 +80,8 @@ then resets its graphics device and the screen turns white with coloured
 squares. The same settings work fine in-world; only the login screen is
 affected.
 
+Seen during the beta; not yet re-tested on the release build.
+
 Switch both off in-game before you quit. If you're already stuck, quit
 the game and edit `WTF/Config.wtf` in the game folder (the game installs to
 `drive_c/Program Files (x86)/World of Warcraft/_forever_/` inside the
