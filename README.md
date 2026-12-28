@@ -111,9 +111,15 @@ Intel Macs are not supported and will not be — Apple's GPTK is Apple-Silicon-o
 3. Launch it and click **Install Battle.net**. D4Mac downloads Blizzard's installer, sets up its Wine bottle (~2 minutes on the first run) and opens Battle.net Setup — click through its prompts. If Rosetta 2 isn't installed yet, D4Mac offers to install it first.
 4. Log in to Battle.net, install your game, play.
 
-If a launch ever gets weird (Battle.net hangs, login fails repeatedly), open
-**Settings → Advanced → Reset bottle…**. The reset rebuilds the bottle from the bundled
-prereqs — your `D4Mac.app` itself stays untouched.
+If a launch ever gets weird (Battle.net hangs, login fails repeatedly, a game
+is stuck on "Update — Queued"), open **Settings → Advanced** and try
+**Reset launcher state** first. It keeps your login and all installed games.
+
+If that doesn't help, use **Reset bottle…** and set Battle.net up again.
+
+> ⚠️ **Reset bottle deletes Battle.net and every game installed in the
+> bottle**, so you'll have to download them again. `D4Mac.app` itself stays
+> untouched.
 
 ## Why this exists
 
