@@ -56,7 +56,7 @@ the freeze frequency:
 
 - Run the game in **Windowed** or **Borderless Windowed** mode (not Fullscreen)
 - D4 Graphics → disable **FSR**; set **Background FPS** to 30
-- Bottle env (Settings → Advanced): `WINEESYNC=1`, `ROSETTA_ADVERTISE_AVX=1`
+- Keep **Settings → General → Synchronisation** on **None** (the default); ESync and MSync can themselves freeze the game
 
 ### First-launch shader compile hang
 
@@ -99,7 +99,7 @@ Every other graphics setting can stay as high as you like.
 - Apple Silicon Mac (M1, M2, M3, M4 — any)
 - macOS 14 (Sonoma) or later — **macOS 26.5 Tahoe strongly recommended** for D4 stability (see [Known issues](#known-issues))
 - Rosetta 2 — D4Mac checks for it on launch and offers to install it (asks for an administrator password). Manual install: `softwareupdate --install-rosetta --agree-to-license`
-- ~400 MB free for the `.app` bundle, plus space for the Battle.net + game install (Diablo IV is ~80 GB)
+- ~2.1 GB free for the `.app` bundle (~850 MB download), plus space for the Battle.net + game install (Diablo IV is ~80 GB)
 - Apple ID (only if Gatekeeper prompts you to verify the bundle on first launch)
 
 Intel Macs are not supported and will not be — Apple's GPTK is Apple-Silicon-only.
@@ -112,7 +112,7 @@ Intel Macs are not supported and will not be — Apple's GPTK is Apple-Silicon-o
 4. Log in to Battle.net, install your game, play.
 
 If a launch ever gets weird (Battle.net hangs, login fails repeatedly), open
-**Settings → Reset bottle**. The reset rebuilds the bottle from the bundled
+**Settings → Advanced → Reset bottle…**. The reset rebuilds the bottle from the bundled
 prereqs — your `D4Mac.app` itself stays untouched.
 
 ## Why this exists
@@ -190,8 +190,12 @@ Include:
 
 - macOS version (e.g. _14.5 Sonoma_)
 - Mac model (e.g. _MacBook Pro M3 Pro_)
-- D4Mac version (Settings → About)
-- Logs from `~/Library/Logs/D4Mac/`
+- D4Mac version (bottom right of the main window)
+- D4Mac's log. Right after the problem happens, run this in Terminal and attach `D4Mac.log` from your Desktop:
+  ```bash
+  /usr/bin/log show --last 1h --info --predicate 'subsystem == "com.d4mac.app"' > ~/Desktop/D4Mac.log
+  ```
+  File paths in the log can include your macOS user name, so check it before you post it.
 - Screenshots if you have them
 
 ## Licence
