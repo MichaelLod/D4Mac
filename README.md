@@ -112,8 +112,10 @@ Intel Macs are not supported and will not be — Apple's GPTK is Apple-Silicon-o
 4. Log in to Battle.net, install your game, play.
 
 If a launch ever gets weird (Battle.net hangs, login fails repeatedly, a game
-is stuck on "Update — Queued"), open **Settings → Advanced** and try
-**Reset launcher state** first. It keeps your login and all installed games.
+is stuck on "Update — Queued"), quit Battle.net first, or force-quit it with
+`⌘⌥⎋` if it hangs; the button below is disabled while it runs. Then open
+**Settings → Advanced** and try **Reset launcher state**. It keeps your login
+and all installed games.
 
 If that doesn't help, use **Reset bottle…** and set Battle.net up again.
 
