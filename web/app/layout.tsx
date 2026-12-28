@@ -68,7 +68,6 @@ const jsonLd = {
   image: `${SITE.url}/opengraph-image.png`,
   license: "https://opensource.org/licenses/MIT",
   isAccessibleForFree: true,
-  softwareVersion: "0.1.0",
   inLanguage: "en",
   publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
 };

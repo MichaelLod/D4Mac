@@ -13,7 +13,7 @@ export default async function Page() {
   const downloadMeta =
     count !== null && count > 0
       ? `${count.toLocaleString()} downloads · macOS 14+ · Apple Silicon`
-      : "macOS 14+ · Apple Silicon · ~400 MB";
+      : "macOS 14+ · Apple Silicon · ~850 MB";
 
   return (
     <>
